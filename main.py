@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Top-Down Zombie Shooter - Main Entry Point
-A 2D top-down shooter game where you fight zombies!
+Top-Down Zombie Shooter - Enhanced Edition
+A 2D top-down shooter with procedural maps, upgrades, and more!
 """
 import pygame
 import sys
@@ -18,13 +18,14 @@ class ShooterGame:
 
     def __init__(self):
         pygame.init()
+        pygame.mixer.init()  # Initialize audio mixer
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         pygame.display.set_caption("Zombie Shooter - Survive the Horde!")
         self.clock = pygame.time.Clock()
         self.running = True
 
         # Game states
-        self.state = "MENU"  # MENU, PLAYING, PAUSED
+        self.state = "MENU"  # MENU, PLAYING, SHOP
 
         # Initialize game components
         self.menu = MainMenu(SCREEN_WIDTH, SCREEN_HEIGHT)
@@ -58,6 +59,8 @@ class ShooterGame:
 
                 if action == "MENU":
                     self.state = "MENU"
+                elif action == "SHOP":
+                    self.state = "SHOP"
                 elif action == "QUIT":
                     self.running = False
 
