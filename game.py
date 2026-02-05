@@ -338,12 +338,12 @@ class Bullet:
 class Game:
     """Enhanced game with all new features"""
 
-    def __init__(self, width, height):
+    def __init__(self, width, height, sound_manager=None):
         self.width = width
         self.height = height
 
         # Systems
-        self.sound_manager = SoundManager()
+        self.sound_manager = sound_manager if sound_manager else SoundManager()
         self.particle_system = ParticleSystem()
         self.map_generator = MapGenerator(width, height)
         self.shop = Shop(width, height)
